@@ -19,8 +19,8 @@ def main():
     os.makedirs("/output", exist_ok=True)
     text = ENTRY.strip()
     assert 1 <= len(text) <= 180, "entry must be 1-180 characters"
-    prices = re.findall(r"\$\d+(?:\.\d+)?", text)
-    assert len(prices) == 1, "entry must name exactly one price"
+    prices = re.findall(r"\$\d+(?:\.\d+)?", text.partition("\u2014")[0])
+    assert len(prices) == 1, "entry must lead with exactly one predicted price"
     print(text)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
