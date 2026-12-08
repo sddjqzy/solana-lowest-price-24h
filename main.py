@@ -11,6 +11,7 @@ down retests the 2026-12-06 low of $56.49, so the call sits just above that
 level: a bold, checkable number anchored to a real support, not a guess.
 """
 import os
+import re
 
 ENTRY = "$56.75 \u2014 retests the Dec 6 $56.49 low as SOL's 7-day slide extends below today's $58.58 floor."
 
@@ -18,6 +19,9 @@ def main():
     os.makedirs("/output", exist_ok=True)
     text = ENTRY.strip()
     assert 1 <= len(text) <= 180, "entry must be 1-180 characters"
+    prices = re.findall(r"\$\d+(?:\.\d+)?", text)
+    assert len(prices) == 1, "entry must name exactly one price"
+    print(text)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
 
